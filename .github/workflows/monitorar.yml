@@ -24,7 +24,7 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           TWISH_CANAL: ${{ secrets.TWISH_CANAL }}
-        run: python twish_eventos_discord.py --testar
+        run: python twish_eventos_discord.py --uma-vez
 
       - name: Salvar estado para não repetir avisos
         run: |
