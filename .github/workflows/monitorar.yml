@@ -25,10 +25,10 @@ jobs:
       - name: Rodar verificação
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_PAINEL: ${{ secrets.DISCORD_WEBHOOK_PAINEL }}
           TWISH_CANAL: ${{ secrets.TWISH_CANAL }}
           TWISH_JOGADOR: ${{ secrets.TWISH_JOGADOR }}
         run: python twish_eventos_discord.py --uma-vez
-
       - name: Salvar estado para não repetir avisos
         run: |
           git config user.name "github-actions[bot]"
