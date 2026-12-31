@@ -24,6 +24,7 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
+from zoneinfo import ZoneInfo
 
 __version__ = "1.0.0"
 
@@ -34,12 +35,34 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 INTERVALO_PADRAO = 60
 LIMITE_DISCORD = 1900
 ESTADO_PADRAO = Path("eventos_discord_estado.json")
+FUSO_BR = ZoneInfo("America/Sao_Paulo")
+
+GRANDES_EVENTOS = [
+    ("invasao_pirata", "Invasão Pirata"),
+    ("julgamento_njord", "Julgamento de Njord"),
+    ("barco_misterioso", "Barco Misterioso"),
+    ("kraken", "Kraken"),
+    ("caldeirada", "Caldeirada"),
+    ("tempestade", "Tempestade"),
+]
+
+EVENTOS_HORA = [
+    ("species_boost", "Cardume Passageiro"),
+    ("double_twishcoins", "Coins em Dobro"),
+    ("species_buyer", "Comprador do Porto"),
+    ("catch_contest", "Concurso do Menor Peixe"),
+    ("store_discount", "Desconto na Loja"),
+    ("catch_drop", "Garrafa ao Mar"),
+    ("cooldown_multiplier", "Maré Turbo"),
+    ("peso_pesado", "Peso Pesado"),
+    ("catch_pot", "Rede Coletiva"),
+    ("tier_catch_boost", "Sorte Rara"),
+    ("sell_multiplier", "Venda Turbinada"),
+    ("double_xp", "XP em Dobro"),
+]
 
 log = logging.getLogger("twish_eventos")
 
-# O que cada kind significa na prática, escrito a partir do schema real. Se
-# algum campo não veio, o texto não completa por conta própria: quem avisa isso
-# é a linha de dados incompletos.
 KINDS = {
     "double_xp": ("Bônus de XP", "Toda pescaria com peixe rende o dobro de pontos e XP.",
                   "Priorize pescar agora; é a melhor janela para evoluir de nível."),
@@ -80,8 +103,6 @@ RELEVANCIA = {
     "desconhecida": ("Desconhecida", 0),
 }
 
-# Traduz apenas os ids de raridade que a API já mandou. Raridade nova entra
-# aqui no dia em que aparecer.
 TIER_NOMES = {
     "common": "Comum", "comum": "Comum",
     "uncommon": "Incomum", "incomum": "Incomum",
@@ -102,7 +123,7 @@ Enviador = Callable[..., bool]
 # ---------------------------------------------------------------------------
 
 def _agora_str(ts: float | None = None) -> str:
-    return datetime.fromtimestamp(ts or time.time()).strftime("%d/%m/%Y %H:%M:%S")
+    return datetime.fromtimestamp(ts or time.time(), tz=FUSO_BR).strftime("%d/%m/%Y %H:%M:%S")
 
 
 def _fmt_duracao(segundos: float | None) -> str:
@@ -119,7 +140,7 @@ def _fmt_duracao(segundos: float | None) -> str:
 def _fmt_quando(ts: float | None) -> str:
     if not ts:
         return "—"
-    return datetime.fromtimestamp(ts).strftime("%H:%M")
+    return datetime.fromtimestamp(ts, tz=FUSO_BR).strftime("%H:%M")
 
 
 def _valor_formatado(valor: Any) -> str:
@@ -140,7 +161,6 @@ def _numero(valor: Any) -> float | None:
 
 
 def _pct(valor: Any) -> int | None:
-    """Taxa chega como 0,2 num endpoint e 20 no outro. Devolve 20 nos dois casos."""
     n = _numero(valor)
     if n is None or n <= 0:
         return None
@@ -158,7 +178,6 @@ def _sem_acento(texto: Any) -> str:
 # ---------------------------------------------------------------------------
 
 def _tiers_nomes(evento: dict) -> list[str]:
-    """Junta os nomes de raridade de ``tiers`` e ``target_tier_label``, sem repetir."""
     nomes: list[str] = []
     for item in evento.get("tiers") or []:
         if isinstance(item, dict):
@@ -195,14 +214,7 @@ def _especies_nomes(evento: dict) -> list[str]:
             nome = item
         if nome:
             nomes.append(str(nome))
-    vistos: set[str] = set()
-    saida: list[str] = []
-    for nome in nomes:
-        chave = _sem_acento(nome)
-        if chave and chave not in vistos:
-            vistos.add(chave)
-            saida.append(nome)
-    return saida
+    return nomes
 
 
 def _resultado_evento(relevancia: str, motivo: str, recomendacao: str = "",
@@ -221,11 +233,6 @@ def _resultado_evento(relevancia: str, motivo: str, recomendacao: str = "",
 
 
 def _avaliar_evento(evento: dict, taxa_loja: float | None = None) -> dict:
-    """Diz o quão relevante é o evento e o que dá para recomendar com os dados.
-
-    Quando falta número para justificar a sugestão, a sugestão vira cautela e o
-    campo ``faltando`` conta o que a API não mandou.
-    """
     kind = str(evento.get("kind") or "")
     valor = _numero(evento.get("value"))
     tiers = _tiers_nomes(evento)
@@ -283,16 +290,11 @@ def _avaliar_evento(evento: dict, taxa_loja: float | None = None) -> dict:
                 "Raridade sorteada: %s." % nomes_tiers,
                 "Vale usar turbo/isca agora: o alvo real é Secreto.",
                 ["multiplicador da chance"])
-        if any(_sem_acento(t) in ("lendario", "raro") for t in tiers):
-            return _resultado_evento(
-                "baixa",
-                "Raridade sorteada: %s; não é Secreto." % nomes_tiers,
-                "Não gaste turbo/isca neste evento: guarde para uma Sorte Rara "
-                "de Secreto.")
         return _resultado_evento(
             "baixa",
             "Raridade sorteada: %s; não é Secreto." % nomes_tiers,
-            "Não gaste turbo/isca sem justificativa; a raridade sorteada não é Secreto.")
+            "Não gaste turbo/isca neste evento: guarde para uma Sorte Rara "
+            "de Secreto.")
 
     if kind == "double_xp":
         return _resultado_evento(
@@ -441,11 +443,6 @@ def _texto_evento(evento: dict, com_desconto: float | None = None) -> tuple[str,
 
 
 def _fingerprint(dado: dict) -> str:
-    """Muda só quando o evento muda de verdade.
-
-    ``seconds_remaining`` fica de fora de propósito. Se entrasse, cada coleta
-    viraria uma alteração e o canal só veria contagem regressiva.
-    """
     estavel = {
         "kind": dado.get("kind"),
         "name": dado.get("name"),
@@ -466,7 +463,6 @@ def _fingerprint(dado: dict) -> str:
 
 def extrair_ativos(payload: dict | None, loja: dict | None,
                    agora: float | None = None) -> list[dict]:
-    """Transforma o JSON cru dos dois endpoints na lista que o resto do script usa."""
     agora = agora or time.time()
     payload = payload if isinstance(payload, dict) else {}
     loja = loja if isinstance(loja, dict) else {}
@@ -504,8 +500,6 @@ def extrair_ativos(payload: dict | None, loja: dict | None,
             "raw": dado,
         })
 
-    # Desconto da loja é evento de verdade, só que às vezes aparece apenas em
-    # /shop e não em /events/active. Se já veio como store_discount, não repete.
     if not tem_desconto_evento and taxa_loja is not None:
         try:
             seg = float(loja.get("discount_seconds_remaining"))
@@ -532,11 +526,6 @@ def extrair_ativos(payload: dict | None, loja: dict | None,
 
 
 def comparar(anteriores: dict, atuais: list[dict], agora: float | None = None) -> list[dict]:
-    """Compara o estado salvo com a foto de agora e devolve o que avisar.
-
-    As ações são ``inicio``, ``alteracao`` e ``fim``. O que já saiu no Discord não
-    sai de novo, e quem controla isso é o campo ``notificado``.
-    """
     agora = agora or time.time()
     atuais_por_key = {e["key"]: e for e in atuais}
     acoes: list[dict] = []
@@ -549,7 +538,6 @@ def comparar(anteriores: dict, atuais: list[dict], agora: float | None = None) -
             tipo = "inicio" if not prev.get("notificado") else "alteracao"
             acoes.append({"tipo": tipo, "evento": e})
             continue
-        # Mesmo evento voltando depois do fim que estava previsto na coleta anterior.
         fim_prev = prev.get("ends_at")
         if fim_prev and agora > float(fim_prev) + 60 and e.get("ends_at") and \
                 float(e["ends_at"]) > float(fim_prev) + 60:
@@ -614,11 +602,165 @@ def link_inventario(canal: str, jogador: str) -> str:
 
 
 # ---------------------------------------------------------------------------
+# Painel diário no Discord (mensagem fixa editada via PATCH)
+# ---------------------------------------------------------------------------
+
+def _webhook_painel(fallback: str = "") -> str:
+    return (
+        os.environ.get("DISCORD_WEBHOOK_PAINEL", "").strip()
+        or (fallback or "").strip()
+        or os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
+    )
+
+
+def _normalizar_id(kind: str, nome: str) -> str:
+    k = (kind or "").lower()
+    n = _sem_acento(nome)
+    for chave, _ in GRANDES_EVENTOS + EVENTOS_HORA:
+        if chave in k:
+            return chave
+    if "pirata" in n:
+        return "invasao_pirata"
+    if "njord" in n:
+        return "julgamento_njord"
+    if "barco" in n or "misterioso" in n:
+        return "barco_misterioso"
+    if "kraken" in n:
+        return "kraken"
+    if "caldeirada" in n:
+        return "caldeirada"
+    if "tempestade" in n:
+        return "tempestade"
+    if "cardume" in n:
+        return "species_boost"
+    if "coins" in n:
+        return "double_twishcoins"
+    if "comprador" in n:
+        return "species_buyer"
+    if "menor" in n or "disputa" in n:
+        return "catch_contest"
+    if "desconto" in n:
+        return "store_discount"
+    if "garrafa" in n:
+        return "catch_drop"
+    if "mare turbo" in n or "cooldown" in n:
+        return "cooldown_multiplier"
+    if "peso pesado" in n:
+        return "peso_pesado"
+    if "rede coletiva" in n or "pote" in n:
+        return "catch_pot"
+    if "sorte rara" in n:
+        return "tier_catch_boost"
+    if "venda turbinada" in n:
+        return "sell_multiplier"
+    if "xp" in n:
+        return "double_xp"
+    return k or n
+
+
+def _formatar_bloco(titulo: str, catalogo: list[tuple[str, str]], registros: dict) -> str:
+    linhas = [f"**{titulo}**"]
+    for chave, rotulo in catalogo:
+        dados = registros.get(chave) or {}
+        horarios = dados.get("horarios") or []
+        if not horarios:
+            linhas.append(f"☐ **{rotulo}** — `pendente`")
+        else:
+            ultimo = horarios[-1]
+            qtd = len(horarios)
+            sufixo = f" ({qtd}x)" if qtd > 1 else ""
+            extras = f" (`{', '.join(horarios)}`)" if qtd > 1 else ""
+            linhas.append(f"☑ **{rotulo}** — `{ultimo}{sufixo}`{extras}")
+    return "\n".join(linhas)
+
+
+def atualizar_painel_discord(estado: dict, acoes: list[dict], agora: float,
+                            webhook_fallback: str = "") -> None:
+    url = _webhook_painel(webhook_fallback)
+    if not url:
+        return
+    if not (url.startswith("https://discord.com/api/webhooks/")
+            or url.startswith("https://discordapp.com/api/webhooks/")):
+        log.warning("webhook do painel com formato inválido")
+        return
+
+    dt = datetime.fromtimestamp(agora, tz=FUSO_BR)
+    data_str = dt.strftime("%Y-%m-%d")
+    hora_str = dt.strftime("%H:%M:%S")
+
+    painel = estado.get("painel_diario") or {}
+    if painel.get("data") != data_str:
+        painel = {
+            "data": data_str,
+            "message_id": None,
+            "grandes": {},
+            "hora": {},
+        }
+
+    for acao in acoes:
+        if acao.get("tipo") != "inicio":
+            continue
+        ev = acao.get("evento") or {}
+        origem = ev.get("origem")
+        chave = _normalizar_id(ev.get("kind", ""), ev.get("nome", ""))
+        if origem == "grande":
+            bucket = painel["grandes"].setdefault(chave, {"horarios": []})
+        else:
+            bucket = painel["hora"].setdefault(chave, {"horarios": []})
+        bucket["horarios"].append(hora_str)
+
+    conteudo = "\n\n".join([
+        f"**📋 PAINEL DE EVENTOS — {dt.strftime('%d/%m/%Y')}**",
+        _formatar_bloco("GRANDES EVENTOS", GRANDES_EVENTOS, painel["grandes"]),
+        _formatar_bloco("EVENTOS DA HORA", EVENTOS_HORA, painel["hora"]),
+    ])[:1950]
+
+    payload = json.dumps({
+        "username": "Twish Painel",
+        "content": conteudo,
+        "allowed_mentions": {"parse": []},
+    }).encode("utf-8")
+
+    headers = {"Content-Type": "application/json", "User-Agent": "TwishEventos/1.0"}
+    msg_id = painel.get("message_id")
+
+    if msg_id:
+        req = urllib.request.Request(
+            f"{url}/messages/{msg_id}", data=payload, headers=headers, method="PATCH"
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15):
+                estado["painel_diario"] = painel
+                return
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                log.warning("painel discord: HTTP %s ao editar", e.code)
+                return
+        except Exception as e:
+            log.warning("painel discord: falha ao editar (%s)", _redigir(str(e)[:100]))
+            return
+
+    sep = "&" if "?" in url else "?"
+    req = urllib.request.Request(
+        f"{url}{sep}wait=true", data=payload, headers=headers, method="POST"
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            if isinstance(data, dict) and data.get("id"):
+                painel["message_id"] = str(data["id"])
+    except Exception as e:
+        log.warning("painel discord: falha ao criar (%s)", _redigir(str(e)[:100]))
+        return
+
+    estado["painel_diario"] = painel
+
+
+# ---------------------------------------------------------------------------
 # HTTP
 # ---------------------------------------------------------------------------
 
 def _redigir(texto: str) -> str:
-    """Troca a URL do webhook por um rótulo antes de qualquer coisa ir para o log."""
     return (texto.replace("https://discord.com/api/webhooks/", "webhook:")
                  .replace("https://discordapp.com/api/webhooks/", "webhook:"))
 
@@ -645,11 +787,6 @@ def _get_json(caminho: str, base: str = API_BASE,
 
 
 def postar(texto: str, url: str | None = None, tentativas: int = 3) -> bool:
-    """Envia ao Discord e insiste em erro de rede, 429 e 5xx.
-
-    Em 429 respeita o ``Retry-After``. Devolve False quando desistiu; quem chamou
-    decide se guarda o aviso para a próxima coleta.
-    """
     url = (url or os.environ.get("DISCORD_WEBHOOK_URL", "")).strip()
     if not url:
         return False
@@ -730,11 +867,6 @@ def observar_uma_vez(
     fetcher: Fetcher = _get_json,
     enviar: Enviador = postar,
 ) -> dict:
-    """Faz uma coleta, envia o que tiver e devolve o resumo em dicionário.
-
-    É o mesmo resumo que o ``--uma-vez`` imprime e que o laço usa para escolher
-    entre log de informação e log de aviso.
-    """
     agora = time.time()
     resumo: dict = {"em": agora, "eventos": [], "enviados": 0, "erro": ""}
     canal_q = urllib.parse.quote(str(canal or "").strip())
@@ -750,6 +882,7 @@ def observar_uma_vez(
         estado = _ler_estado(estado_path)
         estado["ultimo_erro"] = resumo["erro"]
         estado["ultima_tentativa"] = agora
+        atualizar_painel_discord(estado, [], agora, webhook_fallback=webhook_url)
         _salvar_estado(estado_path, estado)
         log.warning("coleta falhou (%s)", resumo["erro"])
         return resumo
@@ -760,13 +893,10 @@ def observar_uma_vez(
     pendentes = estado.get("fim_pendente") or {}
     atuais_keys = {e["key"] for e in atuais}
 
-    # Evento que voltou não tem mais fim pendente para reenviar.
     for key in list(pendentes):
         if key in atuais_keys:
             pendentes.pop(key, None)
 
-    # Primeiro os términos que ficaram pendentes. Aviso atrasado ainda serve;
-    # aviso perdido, não.
     for key, prev in list(pendentes.items()):
         if enviar(mensagem({"tipo": "fim", "evento": prev}), url=webhook_url):
             resumo["enviados"] += 1
@@ -775,8 +905,6 @@ def observar_uma_vez(
             resumo["erro"] = "falha ao enviar ao Discord; vou tentar de novo"
 
     acoes = comparar(anteriores, atuais, agora)
-    # Ordem de envio: o que é relevante primeiro, término por último. No celular
-    # a pessoa vê o que importa antes da notícia de que já acabou.
     acoes.sort(key=lambda a: (a.get("tipo") == "fim",
                               -int((a.get("evento") or {}).get("prioridade") or 0)))
     link = link_inventario(canal, jogador)
@@ -808,8 +936,6 @@ def observar_uma_vez(
             if acao["tipo"] == "fim":
                 pendentes[e.get("key")] = e
 
-    # A foto atual e o que já foi avisado ficam separados. É essa diferença que
-    # evita aviso repetido sem perder aviso.
     novos = {}
     for e in atuais:
         prev = anteriores.get(e["key"]) or {}
@@ -843,6 +969,7 @@ def observar_uma_vez(
         "url_configurada": bool((webhook_url or
                                  os.environ.get("DISCORD_WEBHOOK_URL", "")).strip()),
     })
+    atualizar_painel_discord(estado, acoes, agora, webhook_fallback=webhook_url)
     _salvar_estado(estado_path, estado)
     resumo["eventos"] = [{"nome": e["nome"], "kind": e["kind"],
                           "segundos": e.get("segundos"),
@@ -888,7 +1015,6 @@ def _webhook_configurado(webhook_url: str | None = None) -> str:
 
 
 def carregar_env(caminho: Path | None = None) -> dict[str, str]:
-    """Lê um .env de chave=valor sem pisar no que já está no ambiente."""
     caminho = Path(caminho or ".env")
     dados: dict[str, str] = {}
     if not caminho.exists():
@@ -926,7 +1052,6 @@ def _status_texto(estado_path: Path) -> str:
 
 
 def _saida_utf8() -> None:
-    """Força UTF-8 na saída, senão o console do Windows engasga com os emojis."""
     for fluxo in (sys.stdout, sys.stderr):
         try:
             fluxo.reconfigure(encoding="utf-8", errors="replace")
@@ -949,8 +1074,7 @@ def _loop(canal: str, jogador: str, webhook_url: str, estado_path: Path,
         except KeyboardInterrupt:
             log.info("monitor encerrado")
             return 0
-        except Exception as e:  # noqa: BLE001: erro bobo não pode derrubar um
-            # monitor que fica dias rodando
+        except Exception as e:
             log.exception("erro no laço: %s", str(e)[:160])
         try:
             time.sleep(max(15, int(intervalo)))
@@ -1048,4 +1172,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
