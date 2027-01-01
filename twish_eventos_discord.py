@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any, Callable
 from zoneinfo import ZoneInfo
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 API_BASE = "https://twish.com.br/api"
 SITE = "https://twish.com.br"
@@ -115,7 +115,7 @@ TIER_NOMES = {
 }
 
 Fetcher = Callable[[str, str], Any]
-Enviador = Callable[..., bool]
+Enviador = Callable[..., Any]
 
 
 # ---------------------------------------------------------------------------
@@ -696,10 +696,15 @@ def atualizar_painel_discord(estado: dict, acoes: list[dict], agora: float,
             "grandes": {},
             "hora": {},
         }
+    else:
+        painel.setdefault("grandes", {})
+        painel.setdefault("hora", {})
 
+    houve_inicio = False
     for acao in acoes:
         if acao.get("tipo") != "inicio":
             continue
+        houve_inicio = True
         ev = acao.get("evento") or {}
         origem = ev.get("origem")
         chave = _normalizar_id(ev.get("kind", ""), ev.get("nome", ""))
@@ -708,6 +713,11 @@ def atualizar_painel_discord(estado: dict, acoes: list[dict], agora: float,
         else:
             bucket = painel["hora"].setdefault(chave, {"horarios": []})
         bucket["horarios"].append(hora_str)
+
+    msg_id = painel.get("message_id")
+    if not msg_id and not houve_inicio and painel.get("grandes") == {} and painel.get("hora") == {}:
+        estado["painel_diario"] = painel
+        return
 
     conteudo = "\n\n".join([
         f"**📋 PAINEL DE EVENTOS — {dt.strftime('%d/%m/%Y')}**",
@@ -722,7 +732,6 @@ def atualizar_painel_discord(estado: dict, acoes: list[dict], agora: float,
     }).encode("utf-8")
 
     headers = {"Content-Type": "application/json", "User-Agent": "TwishEventos/1.0"}
-    msg_id = painel.get("message_id")
 
     if msg_id:
         req = urllib.request.Request(
@@ -735,9 +744,12 @@ def atualizar_painel_discord(estado: dict, acoes: list[dict], agora: float,
         except urllib.error.HTTPError as e:
             if e.code != 404:
                 log.warning("painel discord: HTTP %s ao editar", e.code)
+                estado["painel_diario"] = painel
                 return
+            painel["message_id"] = None
         except Exception as e:
             log.warning("painel discord: falha ao editar (%s)", _redigir(str(e)[:100]))
+            estado["painel_diario"] = painel
             return
 
     sep = "&" if "?" in url else "?"
@@ -751,6 +763,7 @@ def atualizar_painel_discord(estado: dict, acoes: list[dict], agora: float,
                 painel["message_id"] = str(data["id"])
     except Exception as e:
         log.warning("painel discord: falha ao criar (%s)", _redigir(str(e)[:100]))
+        estado["painel_diario"] = painel
         return
 
     estado["painel_diario"] = painel
@@ -786,27 +799,72 @@ def _get_json(caminho: str, base: str = API_BASE,
     raise RuntimeError("falha na API: %s" % str(ultimo)[:160])
 
 
-def postar(texto: str, url: str | None = None, tentativas: int = 3) -> bool:
-    url = (url or os.environ.get("DISCORD_WEBHOOK_URL", "")).strip()
+def _enviar_discord_raw(texto: str, url: str, tentativas: int = 3,
+                        message_id: str | None = None,
+                        username: str = "Twish Eventos") -> tuple[bool, str | None]:
     if not url:
-        return False
+        return False, message_id
     if not (url.startswith("https://discord.com/api/webhooks/")
             or url.startswith("https://discordapp.com/api/webhooks/")):
         log.error("webhook com formato inválido (não enviado)")
-        return False
+        return False, message_id
+
     corpo = json.dumps({
-        "username": "Twish Eventos",
+        "username": username,
         "content": texto[:LIMITE_DISCORD],
         "allowed_mentions": {"parse": []},
     }).encode("utf-8")
+    headers = {"Content-Type": "application/json", "User-Agent": "TwishEventos/1.0"}
+
+    if message_id:
+        for i in range(max(1, tentativas)):
+            req = urllib.request.Request(
+                f"{url}/messages/{message_id}", data=corpo, method="PATCH",
+                headers=headers,
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=15) as r:
+                    if 200 <= r.status < 300:
+                        return True, str(message_id)
+            except urllib.error.HTTPError as e:
+                if e.code == 404:
+                    message_id = None
+                    break
+                if e.code == 429 and i + 1 < tentativas:
+                    espera = 3.0
+                    try:
+                        espera = min(15.0, float(e.headers.get("Retry-After") or 3))
+                    except (TypeError, ValueError):
+                        pass
+                    time.sleep(espera)
+                    continue
+                log.warning("discord: HTTP %s%s", e.code,
+                            " (nova tentativa)" if i + 1 < tentativas else "")
+            except (urllib.error.URLError, TimeoutError, OSError) as e:
+                log.warning("discord: falha de conexão%s (%s)",
+                            " (nova tentativa)" if i + 1 < tentativas else "",
+                            _redigir(str(e)[:100]))
+            if i + 1 < tentativas:
+                time.sleep(2.0 * (i + 1))
+        if message_id:
+            return False, str(message_id)
+
+    sep = "&" if "?" in url else "?"
+    post_url = f"{url}{sep}wait=true"
     for i in range(max(1, tentativas)):
-        req = urllib.request.Request(url, data=corpo, method="POST",
-                                     headers={"Content-Type": "application/json",
-                                              "User-Agent": "TwishEventos/1.0"})
+        req = urllib.request.Request(post_url, data=corpo, method="POST",
+                                     headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=15) as r:
                 if 200 <= r.status < 300:
-                    return True
+                    novo_id = None
+                    try:
+                        data = json.loads(r.read().decode("utf-8"))
+                        if isinstance(data, dict) and data.get("id"):
+                            novo_id = str(data["id"])
+                    except ValueError:
+                        pass
+                    return True, novo_id
         except urllib.error.HTTPError as e:
             if e.code == 429 and i + 1 < tentativas:
                 espera = 3.0
@@ -824,7 +882,13 @@ def postar(texto: str, url: str | None = None, tentativas: int = 3) -> bool:
                         _redigir(str(e)[:100]))
         if i + 1 < tentativas:
             time.sleep(2.0 * (i + 1))
-    return False
+    return False, message_id
+
+
+def postar(texto: str, url: str | None = None, tentativas: int = 3) -> bool:
+    alvo = (url or os.environ.get("DISCORD_WEBHOOK_URL", "")).strip()
+    ok, _ = _enviar_discord_raw(texto, alvo, tentativas=tentativas)
+    return ok
 
 
 def testar_webhook(url: str | None = None) -> bool:
@@ -891,16 +955,31 @@ def observar_uma_vez(
     estado = _ler_estado(estado_path)
     anteriores = estado.get("eventos") or {}
     pendentes = estado.get("fim_pendente") or {}
+    alertas_msgs = dict(estado.get("alertas_msgs") or {})
     atuais_keys = {e["key"] for e in atuais}
+    url_alerta = (webhook_url or os.environ.get("DISCORD_WEBHOOK_URL", "")).strip()
+
+    def _enviar_alerta(texto: str, key: str | None) -> bool:
+        if enviar is postar:
+            msg_id = alertas_msgs.get(key) if key else None
+            ok, novo_id = _enviar_discord_raw(texto, url_alerta, message_id=msg_id)
+            if ok and key:
+                if novo_id:
+                    alertas_msgs[key] = novo_id
+                else:
+                    alertas_msgs.pop(key, None)
+            return ok
+        return bool(enviar(texto, url=webhook_url))
 
     for key in list(pendentes):
         if key in atuais_keys:
             pendentes.pop(key, None)
 
     for key, prev in list(pendentes.items()):
-        if enviar(mensagem({"tipo": "fim", "evento": prev}), url=webhook_url):
+        if _enviar_alerta(mensagem({"tipo": "fim", "evento": prev}), key):
             resumo["enviados"] += 1
             pendentes.pop(key, None)
+            alertas_msgs.pop(key, None)
         else:
             resumo["erro"] = "falha ao enviar ao Discord; vou tentar de novo"
 
@@ -911,13 +990,15 @@ def observar_uma_vez(
     notificados = dict(anteriores)
     for acao in acoes:
         e = acao["evento"]
+        key = e.get("key")
         texto = mensagem(acao, link)
-        if enviar(texto, url=webhook_url):
+        if _enviar_alerta(texto, key):
             resumo["enviados"] += 1
             if acao["tipo"] == "fim":
-                notificados.pop(e.get("key"), None)
+                notificados.pop(key, None)
+                alertas_msgs.pop(key, None)
             else:
-                notificados[e["key"]] = {
+                notificados[key] = {
                     "key": e["key"], "nome": e["nome"], "kind": e["kind"],
                     "emoji": e.get("emoji"), "beneficio": e.get("beneficio"),
                     "relevancia": e.get("relevancia"),
@@ -934,7 +1015,7 @@ def observar_uma_vez(
         else:
             resumo["erro"] = "falha ao enviar ao Discord; vou tentar de novo"
             if acao["tipo"] == "fim":
-                pendentes[e.get("key")] = e
+                pendentes[key] = e
 
     novos = {}
     for e in atuais:
@@ -965,9 +1046,9 @@ def observar_uma_vez(
         "ultima_coleta": agora,
         "eventos": novos,
         "fim_pendente": pendentes,
+        "alertas_msgs": alertas_msgs,
         "ultimo_erro": resumo["erro"],
-        "url_configurada": bool((webhook_url or
-                                 os.environ.get("DISCORD_WEBHOOK_URL", "")).strip()),
+        "url_configurada": bool(url_alerta),
     })
     atualizar_painel_discord(estado, acoes, agora, webhook_fallback=webhook_url)
     _salvar_estado(estado_path, estado)
