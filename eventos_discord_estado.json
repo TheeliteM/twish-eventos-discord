@@ -1,9 +1,31 @@
 {
-  "em": 1798837219.8047035,
-  "ultima_coleta": 1798837219.8047035,
-  "eventos": {},
+  "em": 1798837289.5371006,
+  "ultima_coleta": 1798837289.5371006,
+  "eventos": {
+    "event:sell_multiplier:Venda Turbinada": {
+      "key": "event:sell_multiplier:Venda Turbinada",
+      "nome": "Venda Turbinada",
+      "kind": "sell_multiplier",
+      "emoji": "🤑",
+      "beneficio": "A venda de peixes paga 1,25x o preço normal.",
+      "relevancia": "alta",
+      "relevancia_label": "Alta",
+      "prioridade": 3,
+      "motivo": "A API informou multiplicador de venda de 1,25x.",
+      "recomendacao": "Vale vender o estoque acumulado agora: cada peixe paga 1,25x o preço normal.",
+      "dados_suficientes": true,
+      "faltando": [],
+      "segundos": 560.0,
+      "ends_at": 1798837849.5371006,
+      "fingerprint": "{\"effects\": null, \"kind\": \"sell_multiplier\", \"loot\": null, \"message\": \"🤑 Venda Turbinada! $vender e autovenda pagam 1.25x o preço normal\", \"name\": \"Venda Turbinada\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 1.25}",
+      "visto_em": 1798837289.5371006,
+      "notificado": "{\"effects\": null, \"kind\": \"sell_multiplier\", \"loot\": null, \"message\": \"🤑 Venda Turbinada! $vender e autovenda pagam 1.25x o preço normal\", \"name\": \"Venda Turbinada\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 1.25}"
+    }
+  },
   "fim_pendente": {},
-  "alertas_msgs": {},
+  "alertas_msgs": {
+    "event:sell_multiplier:Venda Turbinada": "1588663487301681196"
+  },
   "ultimo_erro": "",
   "url_configurada": true,
   "painel_diario": {
@@ -30,7 +52,8 @@
       },
       "sell_multiplier": {
         "horarios": [
-          "07:08:12"
+          "07:08:12",
+          "18:01:29"
         ]
       },
       "catch_drop": {
