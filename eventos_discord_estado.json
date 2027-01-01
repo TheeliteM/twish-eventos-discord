@@ -1,6 +1,6 @@
 {
-  "em": 1798844829.4201176,
-  "ultima_coleta": 1798844829.4201176,
+  "em": 1798844888.9193301,
+  "ultima_coleta": 1798844888.9193301,
   "eventos": {
     "event:species_boost:Cardume Passageiro": {
       "key": "event:species_boost:Cardume Passageiro",
@@ -15,10 +15,10 @@
       "recomendacao": "Pesque com $pescar enquanto durar; priorize as espécies listadas.",
       "dados_suficientes": true,
       "faltando": [],
-      "segundos": 585.0,
-      "ends_at": 1798845414.4201176,
+      "segundos": 525.0,
+      "ends_at": 1798845413.9193301,
       "fingerprint": "{\"effects\": null, \"kind\": \"species_boost\", \"loot\": null, \"message\": \"🐠 Cardume Passageiro! Um cardume de cascudo (Comum) passou pelo barco: ele morde 20x mais e paga o dobro do bônus de destaque (todo mundo já foi resetado)\", \"name\": \"Cardume Passageiro\", \"phase\": null, \"ransom\": null, \"species\": [\"cascudo\"], \"target_tier_label\": null, \"tiers\": [\"common\"], \"value\": 20}",
-      "visto_em": 1798844829.4201176,
+      "visto_em": 1798844888.9193301,
       "notificado": "{\"effects\": null, \"kind\": \"species_boost\", \"loot\": null, \"message\": \"🐠 Cardume Passageiro! Um cardume de cascudo (Comum) passou pelo barco: ele morde 20x mais e paga o dobro do bônus de destaque (todo mundo já foi resetado)\", \"name\": \"Cardume Passageiro\", \"phase\": null, \"ransom\": null, \"species\": [\"cascudo\"], \"target_tier_label\": null, \"tiers\": [\"common\"], \"value\": 20}"
     }
   },
