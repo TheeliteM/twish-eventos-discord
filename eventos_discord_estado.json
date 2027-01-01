@@ -1,9 +1,31 @@
 {
-  "em": 1798823053.685885,
-  "ultima_coleta": 1798823053.685885,
-  "eventos": {},
+  "em": 1798823127.659992,
+  "ultima_coleta": 1798823127.659992,
+  "eventos": {
+    "event:double_twishcoins:Coins em Dobro": {
+      "key": "event:double_twishcoins:Coins em Dobro",
+      "nome": "Coins em Dobro",
+      "kind": "double_twishcoins",
+      "emoji": "💰",
+      "beneficio": "Bits e bônus de apoio rendem o dobro de twishcoins.",
+      "relevancia": "baixa",
+      "relevancia_label": "Baixa",
+      "prioridade": 1,
+      "motivo": "Afeta apoio ao canal, não a pesca nem a venda de peixes.",
+      "recomendacao": "Não muda a pesca; só considere se for apoiar o canal.",
+      "dados_suficientes": true,
+      "faltando": [],
+      "segundos": 550.0,
+      "ends_at": 1798823677.659992,
+      "fingerprint": "{\"effects\": null, \"kind\": \"double_twishcoins\", \"loot\": null, \"message\": \"💰 Coins em Dobro! Twishcoins em dobro por bits e subs\", \"name\": \"Coins em Dobro\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 2.0}",
+      "visto_em": 1798823127.659992,
+      "notificado": "{\"effects\": null, \"kind\": \"double_twishcoins\", \"loot\": null, \"message\": \"💰 Coins em Dobro! Twishcoins em dobro por bits e subs\", \"name\": \"Coins em Dobro\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 2.0}"
+    }
+  },
   "fim_pendente": {},
-  "alertas_msgs": {},
+  "alertas_msgs": {
+    "event:double_twishcoins:Coins em Dobro": "1588604086146830489"
+  },
   "ultimo_erro": "",
   "url_configurada": true,
   "painel_diario": {
@@ -56,6 +78,11 @@
       "species_buyer": {
         "horarios": [
           "13:03:14"
+        ]
+      },
+      "double_twishcoins": {
+        "horarios": [
+          "14:05:27"
         ]
       }
     }
