@@ -1,6 +1,6 @@
 {
-  "em": 1798812613.2642128,
-  "ultima_coleta": 1798812613.2642128,
+  "em": 1798812670.1363776,
+  "ultima_coleta": 1798812670.1363776,
   "eventos": {
     "event:cooldown_multiplier:Maré Turbo": {
       "key": "event:cooldown_multiplier:Maré Turbo",
@@ -15,10 +15,10 @@
       "recomendacao": "Continue pescando durante o evento; não compre nada por causa dele.",
       "dados_suficientes": true,
       "faltando": [],
-      "segundos": 463.0,
-      "ends_at": 1798813076.2642128,
+      "segundos": 405.0,
+      "ends_at": 1798813075.1363776,
       "fingerprint": "{\"effects\": null, \"kind\": \"cooldown_multiplier\", \"loot\": null, \"message\": \"⚡ Maré Turbo! Cooldown de $pescar reduzido pra 50% (todo mundo já foi resetado)\", \"name\": \"Maré Turbo\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 0.5}",
-      "visto_em": 1798812613.2642128,
+      "visto_em": 1798812670.1363776,
       "notificado": "{\"effects\": null, \"kind\": \"cooldown_multiplier\", \"loot\": null, \"message\": \"⚡ Maré Turbo! Cooldown de $pescar reduzido pra 50% (todo mundo já foi resetado)\", \"name\": \"Maré Turbo\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 0.5}"
     }
   },
