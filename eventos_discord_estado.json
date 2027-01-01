@@ -1,31 +1,9 @@
 {
-  "em": 1798809069.0540469,
-  "ultima_coleta": 1798809069.0540469,
-  "eventos": {
-    "event:species_boost:Cardume Passageiro": {
-      "key": "event:species_boost:Cardume Passageiro",
-      "nome": "Cardume Passageiro",
-      "kind": "species_boost",
-      "emoji": "🐠",
-      "beneficio": "🐠 Cardume Passageiro! Um cardume de carpa koi (Incomum) passou pelo barco: ele morde 20x mais e paga o dobro do bônus de destaque (todo mundo já foi resetado)",
-      "relevancia": "media",
-      "relevancia_label": "Média",
-      "prioridade": 2,
-      "motivo": "Espécies listadas pela API: carpa koi.",
-      "recomendacao": "Pesque com $pescar enquanto durar; priorize as espécies listadas.",
-      "dados_suficientes": true,
-      "faltando": [],
-      "segundos": 499.0,
-      "ends_at": 1798809568.0540469,
-      "fingerprint": "{\"effects\": null, \"kind\": \"species_boost\", \"loot\": null, \"message\": \"🐠 Cardume Passageiro! Um cardume de carpa koi (Incomum) passou pelo barco: ele morde 20x mais e paga o dobro do bônus de destaque (todo mundo já foi resetado)\", \"name\": \"Cardume Passageiro\", \"phase\": null, \"ransom\": null, \"species\": [\"koi\"], \"target_tier_label\": null, \"tiers\": [\"uncommon\"], \"value\": 20}",
-      "visto_em": 1798809069.0540469,
-      "notificado": "{\"effects\": null, \"kind\": \"species_boost\", \"loot\": null, \"message\": \"🐠 Cardume Passageiro! Um cardume de carpa koi (Incomum) passou pelo barco: ele morde 20x mais e paga o dobro do bônus de destaque (todo mundo já foi resetado)\", \"name\": \"Cardume Passageiro\", \"phase\": null, \"ransom\": null, \"species\": [\"koi\"], \"target_tier_label\": null, \"tiers\": [\"uncommon\"], \"value\": 20}"
-    }
-  },
+  "em": 1798810217.1468463,
+  "ultima_coleta": 1798810217.1468463,
+  "eventos": {},
   "fim_pendente": {},
-  "alertas_msgs": {
-    "event:species_boost:Cardume Passageiro": "1588544979729387540"
-  },
+  "alertas_msgs": {},
   "ultimo_erro": "",
   "url_configurada": true,
   "painel_diario": {
