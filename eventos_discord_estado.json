@@ -1,33 +1,9 @@
 {
-  "em": 1798795888.7580287,
-  "ultima_coleta": 1798795888.7580287,
-  "eventos": {
-    "grande:grande:Tempestade": {
-      "key": "grande:grande:Tempestade",
-      "nome": "Tempestade",
-      "kind": "grande",
-      "emoji": "⛈️",
-      "beneficio": "⛈️ TEMPESTADE! Por 15 minutos o peixe morde menos, mas vem 40% mais pesado, e mítico e secreto mordem o dobro. Cuidado: cada lançada tem 20% de chance de a onda levar o peixe. Espécie protegida no site fica a salvo. Todo mundo foi resetado - pesca quem tiver coragem!",
-      "relevancia": "desconhecida",
-      "relevancia_label": "Desconhecida",
-      "prioridade": 0,
-      "motivo": "Tipo de evento não reconhecido pela API (sem kind).",
-      "recomendacao": "Não dá para recomendar ação: acompanhe o evento no site.",
-      "dados_suficientes": false,
-      "faltando": [
-        "tipo/efeito do evento"
-      ],
-      "segundos": 835.0,
-      "ends_at": 1798796723.7580287,
-      "fingerprint": "{\"effects\": [{\"kind\": \"bite_factor\", \"tier_labels\": [], \"tiers\": [], \"value\": 0.8}, {\"kind\": \"weight_multiplier\", \"tier_labels\": [], \"tiers\": [], \"value\": 1.4}, {\"kind\": \"tier_catch_boost\", \"tier_labels\": [\"Mítico\", \"Secreto\"], \"tiers\": [\"mythic\", \"secret\"], \"value\": 2.0}, {\"kind\": \"wash_away\", \"tier_labels\": [], \"tiers\": [], \"value\": 0.2}], \"kind\": null, \"loot\": null, \"message\": \"⛈️ TEMPESTADE! Por 15 minutos o peixe morde menos, mas vem 40% mais pesado, e mítico e secreto mordem o dobro. Cuidado: cada lançada tem 20% de chance de a onda levar o peixe. Espécie protegida no site fica a salvo. Todo mundo foi resetado - pesca quem tiver coragem!\", \"name\": \"Tempestade\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": \"\", \"tiers\": [], \"value\": null}",
-      "visto_em": 1798795888.7580287,
-      "notificado": "{\"effects\": [{\"kind\": \"bite_factor\", \"tier_labels\": [], \"tiers\": [], \"value\": 0.8}, {\"kind\": \"weight_multiplier\", \"tier_labels\": [], \"tiers\": [], \"value\": 1.4}, {\"kind\": \"tier_catch_boost\", \"tier_labels\": [\"Mítico\", \"Secreto\"], \"tiers\": [\"mythic\", \"secret\"], \"value\": 2.0}, {\"kind\": \"wash_away\", \"tier_labels\": [], \"tiers\": [], \"value\": 0.2}], \"kind\": null, \"loot\": null, \"message\": \"⛈️ TEMPESTADE! Por 15 minutos o peixe morde menos, mas vem 40% mais pesado, e mítico e secreto mordem o dobro. Cuidado: cada lançada tem 20% de chance de a onda levar o peixe. Espécie protegida no site fica a salvo. Todo mundo foi resetado - pesca quem tiver coragem!\", \"name\": \"Tempestade\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": \"\", \"tiers\": [], \"value\": null}"
-    }
-  },
+  "em": 1798797619.9050903,
+  "ultima_coleta": 1798797619.9050903,
+  "eventos": {},
   "fim_pendente": {},
-  "alertas_msgs": {
-    "grande:grande:Tempestade": "1588489839744131224"
-  },
+  "alertas_msgs": {},
   "ultimo_erro": "",
   "url_configurada": true,
   "painel_diario": {
