@@ -1,6 +1,6 @@
 {
-  "em": 1798809035.6478631,
-  "ultima_coleta": 1798809035.6478631,
+  "em": 1798809069.0540469,
+  "ultima_coleta": 1798809069.0540469,
   "eventos": {
     "event:species_boost:Cardume Passageiro": {
       "key": "event:species_boost:Cardume Passageiro",
@@ -15,10 +15,10 @@
       "recomendacao": "Pesque com $pescar enquanto durar; priorize as espécies listadas.",
       "dados_suficientes": true,
       "faltando": [],
-      "segundos": 532.0,
-      "ends_at": 1798809567.6478631,
+      "segundos": 499.0,
+      "ends_at": 1798809568.0540469,
       "fingerprint": "{\"effects\": null, \"kind\": \"species_boost\", \"loot\": null, \"message\": \"🐠 Cardume Passageiro! Um cardume de carpa koi (Incomum) passou pelo barco: ele morde 20x mais e paga o dobro do bônus de destaque (todo mundo já foi resetado)\", \"name\": \"Cardume Passageiro\", \"phase\": null, \"ransom\": null, \"species\": [\"koi\"], \"target_tier_label\": null, \"tiers\": [\"uncommon\"], \"value\": 20}",
-      "visto_em": 1798809035.6478631,
+      "visto_em": 1798809069.0540469,
       "notificado": "{\"effects\": null, \"kind\": \"species_boost\", \"loot\": null, \"message\": \"🐠 Cardume Passageiro! Um cardume de carpa koi (Incomum) passou pelo barco: ele morde 20x mais e paga o dobro do bônus de destaque (todo mundo já foi resetado)\", \"name\": \"Cardume Passageiro\", \"phase\": null, \"ransom\": null, \"species\": [\"koi\"], \"target_tier_label\": null, \"tiers\": [\"uncommon\"], \"value\": 20}"
     }
   },
