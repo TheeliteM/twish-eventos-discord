@@ -1,30 +1,32 @@
 {
-  "em": 1798827071.1007266,
-  "ultima_coleta": 1798827071.1007266,
+  "em": 1798828232.75687,
+  "ultima_coleta": 1798828232.75687,
   "eventos": {
-    "event:store_discount:Desconto na Loja": {
-      "key": "event:store_discount:Desconto na Loja",
-      "nome": "Desconto na Loja",
-      "kind": "store_discount",
-      "emoji": "🏷️",
-      "beneficio": "Desconto de 20% nos itens da loja.",
-      "relevancia": "alta",
-      "relevancia_label": "Alta",
-      "prioridade": 3,
-      "motivo": "Desconto real de 20% informado pela API.",
-      "recomendacao": "Vale comprar equipamento agora. Confira o preço final antes de fechar.",
-      "dados_suficientes": true,
-      "faltando": [],
-      "segundos": 485.0,
-      "ends_at": 1798827556.1007266,
-      "fingerprint": "{\"effects\": null, \"kind\": \"store_discount\", \"loot\": null, \"message\": \"🏷️ Desconto na Loja! 20% de desconto na loja\", \"name\": \"Desconto na Loja\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 0.2}",
-      "visto_em": 1798827071.1007266,
-      "notificado": "{\"effects\": null, \"kind\": \"store_discount\", \"loot\": null, \"message\": \"🏷️ Desconto na Loja! 20% de desconto na loja\", \"name\": \"Desconto na Loja\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 0.2}"
+    "grande:grande:Barco Misterioso": {
+      "key": "grande:grande:Barco Misterioso",
+      "nome": "Barco Misterioso",
+      "kind": "grande",
+      "emoji": "🚢",
+      "beneficio": "🚢 Um barqueiro misterioso exige tributo! 100/500 coins arrecadados - use $pagar <quantidade> pra contribuir",
+      "relevancia": "desconhecida",
+      "relevancia_label": "Desconhecida",
+      "prioridade": 0,
+      "motivo": "Tipo de evento não reconhecido pela API (sem kind).",
+      "recomendacao": "Não dá para recomendar ação: acompanhe o evento no site.",
+      "dados_suficientes": false,
+      "faltando": [
+        "tipo/efeito do evento"
+      ],
+      "segundos": 292.0,
+      "ends_at": 1798828524.75687,
+      "fingerprint": "{\"effects\": null, \"kind\": null, \"loot\": null, \"message\": \"🚢 Um barqueiro misterioso exige tributo! 100/500 coins arrecadados - use $pagar <quantidade> pra contribuir\", \"name\": \"Barco Misterioso\", \"phase\": \"open\", \"ransom\": null, \"species\": [], \"target_tier_label\": \"\", \"tiers\": [], \"value\": null}",
+      "visto_em": 1798828232.75687,
+      "notificado": "{\"effects\": null, \"kind\": null, \"loot\": null, \"message\": \"🚢 Um barqueiro misterioso exige tributo! 100/500 coins arrecadados - use $pagar <quantidade> pra contribuir\", \"name\": \"Barco Misterioso\", \"phase\": \"open\", \"ransom\": null, \"species\": [], \"target_tier_label\": \"\", \"tiers\": [], \"value\": null}"
     }
   },
   "fim_pendente": {},
   "alertas_msgs": {
-    "event:store_discount:Desconto na Loja": "1588620388005576874"
+    "grande:grande:Barco Misterioso": "1588625498572066959"
   },
   "ultimo_erro": "",
   "url_configurada": true,
@@ -36,6 +38,11 @@
         "horarios": [
           "06:31:28",
           "12:31:09"
+        ]
+      },
+      "barco_misterioso": {
+        "horarios": [
+          "15:30:32"
         ]
       }
     },
