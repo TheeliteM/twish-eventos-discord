@@ -1,9 +1,31 @@
 {
-  "em": 1798844792.818441,
-  "ultima_coleta": 1798844792.818441,
-  "eventos": {},
+  "em": 1798844829.4201176,
+  "ultima_coleta": 1798844829.4201176,
+  "eventos": {
+    "event:species_boost:Cardume Passageiro": {
+      "key": "event:species_boost:Cardume Passageiro",
+      "nome": "Cardume Passageiro",
+      "kind": "species_boost",
+      "emoji": "🐠",
+      "beneficio": "🐠 Cardume Passageiro! Um cardume de cascudo (Comum) passou pelo barco: ele morde 20x mais e paga o dobro do bônus de destaque (todo mundo já foi resetado)",
+      "relevancia": "media",
+      "relevancia_label": "Média",
+      "prioridade": 2,
+      "motivo": "Espécies listadas pela API: cascudo.",
+      "recomendacao": "Pesque com $pescar enquanto durar; priorize as espécies listadas.",
+      "dados_suficientes": true,
+      "faltando": [],
+      "segundos": 585.0,
+      "ends_at": 1798845414.4201176,
+      "fingerprint": "{\"effects\": null, \"kind\": \"species_boost\", \"loot\": null, \"message\": \"🐠 Cardume Passageiro! Um cardume de cascudo (Comum) passou pelo barco: ele morde 20x mais e paga o dobro do bônus de destaque (todo mundo já foi resetado)\", \"name\": \"Cardume Passageiro\", \"phase\": null, \"ransom\": null, \"species\": [\"cascudo\"], \"target_tier_label\": null, \"tiers\": [\"common\"], \"value\": 20}",
+      "visto_em": 1798844829.4201176,
+      "notificado": "{\"effects\": null, \"kind\": \"species_boost\", \"loot\": null, \"message\": \"🐠 Cardume Passageiro! Um cardume de cascudo (Comum) passou pelo barco: ele morde 20x mais e paga o dobro do bônus de destaque (todo mundo já foi resetado)\", \"name\": \"Cardume Passageiro\", \"phase\": null, \"ransom\": null, \"species\": [\"cascudo\"], \"target_tier_label\": null, \"tiers\": [\"common\"], \"value\": 20}"
+    }
+  },
   "fim_pendente": {},
-  "alertas_msgs": {},
+  "alertas_msgs": {
+    "event:species_boost:Cardume Passageiro": "1588695107769597985"
+  },
   "ultimo_erro": "",
   "url_configurada": true,
   "painel_diario": {
@@ -52,7 +74,8 @@
       },
       "species_boost": {
         "horarios": [
-          "10:10:35"
+          "10:10:35",
+          "20:07:09"
         ]
       },
       "cooldown_multiplier": {
