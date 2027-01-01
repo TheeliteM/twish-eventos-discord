@@ -1,6 +1,6 @@
 {
-  "em": 1798837289.5371006,
-  "ultima_coleta": 1798837289.5371006,
+  "em": 1798837332.1267228,
+  "ultima_coleta": 1798837332.1267228,
   "eventos": {
     "event:sell_multiplier:Venda Turbinada": {
       "key": "event:sell_multiplier:Venda Turbinada",
@@ -15,10 +15,10 @@
       "recomendacao": "Vale vender o estoque acumulado agora: cada peixe paga 1,25x o preço normal.",
       "dados_suficientes": true,
       "faltando": [],
-      "segundos": 560.0,
-      "ends_at": 1798837849.5371006,
+      "segundos": 518.0,
+      "ends_at": 1798837850.1267228,
       "fingerprint": "{\"effects\": null, \"kind\": \"sell_multiplier\", \"loot\": null, \"message\": \"🤑 Venda Turbinada! $vender e autovenda pagam 1.25x o preço normal\", \"name\": \"Venda Turbinada\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 1.25}",
-      "visto_em": 1798837289.5371006,
+      "visto_em": 1798837332.1267228,
       "notificado": "{\"effects\": null, \"kind\": \"sell_multiplier\", \"loot\": null, \"message\": \"🤑 Venda Turbinada! $vender e autovenda pagam 1.25x o preço normal\", \"name\": \"Venda Turbinada\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 1.25}"
     }
   },
