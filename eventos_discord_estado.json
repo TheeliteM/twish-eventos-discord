@@ -1,13 +1,13 @@
 {
-  "em": 1798828232.75687,
-  "ultima_coleta": 1798828232.75687,
+  "em": 1798828270.2178771,
+  "ultima_coleta": 1798828270.2178771,
   "eventos": {
     "grande:grande:Barco Misterioso": {
       "key": "grande:grande:Barco Misterioso",
       "nome": "Barco Misterioso",
       "kind": "grande",
       "emoji": "🚢",
-      "beneficio": "🚢 Um barqueiro misterioso exige tributo! 100/500 coins arrecadados - use $pagar <quantidade> pra contribuir",
+      "beneficio": "🚢 Um barqueiro misterioso exige tributo! 332/500 coins arrecadados - use $pagar <quantidade> pra contribuir",
       "relevancia": "desconhecida",
       "relevancia_label": "Desconhecida",
       "prioridade": 0,
@@ -17,11 +17,11 @@
       "faltando": [
         "tipo/efeito do evento"
       ],
-      "segundos": 292.0,
-      "ends_at": 1798828524.75687,
-      "fingerprint": "{\"effects\": null, \"kind\": null, \"loot\": null, \"message\": \"🚢 Um barqueiro misterioso exige tributo! 100/500 coins arrecadados - use $pagar <quantidade> pra contribuir\", \"name\": \"Barco Misterioso\", \"phase\": \"open\", \"ransom\": null, \"species\": [], \"target_tier_label\": \"\", \"tiers\": [], \"value\": null}",
-      "visto_em": 1798828232.75687,
-      "notificado": "{\"effects\": null, \"kind\": null, \"loot\": null, \"message\": \"🚢 Um barqueiro misterioso exige tributo! 100/500 coins arrecadados - use $pagar <quantidade> pra contribuir\", \"name\": \"Barco Misterioso\", \"phase\": \"open\", \"ransom\": null, \"species\": [], \"target_tier_label\": \"\", \"tiers\": [], \"value\": null}"
+      "segundos": 254.0,
+      "ends_at": 1798828524.2178771,
+      "fingerprint": "{\"effects\": null, \"kind\": null, \"loot\": null, \"message\": \"🚢 Um barqueiro misterioso exige tributo! 332/500 coins arrecadados - use $pagar <quantidade> pra contribuir\", \"name\": \"Barco Misterioso\", \"phase\": \"open\", \"ransom\": null, \"species\": [], \"target_tier_label\": \"\", \"tiers\": [], \"value\": null}",
+      "visto_em": 1798828270.2178771,
+      "notificado": "{\"effects\": null, \"kind\": null, \"loot\": null, \"message\": \"🚢 Um barqueiro misterioso exige tributo! 332/500 coins arrecadados - use $pagar <quantidade> pra contribuir\", \"name\": \"Barco Misterioso\", \"phase\": \"open\", \"ransom\": null, \"species\": [], \"target_tier_label\": \"\", \"tiers\": [], \"value\": null}"
     }
   },
   "fim_pendente": {},
