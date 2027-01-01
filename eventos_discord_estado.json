@@ -1,6 +1,6 @@
 {
-  "em": 1798827013.888365,
-  "ultima_coleta": 1798827013.888365,
+  "em": 1798827071.1007266,
+  "ultima_coleta": 1798827071.1007266,
   "eventos": {
     "event:store_discount:Desconto na Loja": {
       "key": "event:store_discount:Desconto na Loja",
@@ -15,10 +15,10 @@
       "recomendacao": "Vale comprar equipamento agora. Confira o preço final antes de fechar.",
       "dados_suficientes": true,
       "faltando": [],
-      "segundos": 542.0,
-      "ends_at": 1798827555.888365,
+      "segundos": 485.0,
+      "ends_at": 1798827556.1007266,
       "fingerprint": "{\"effects\": null, \"kind\": \"store_discount\", \"loot\": null, \"message\": \"🏷️ Desconto na Loja! 20% de desconto na loja\", \"name\": \"Desconto na Loja\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 0.2}",
-      "visto_em": 1798827013.888365,
+      "visto_em": 1798827071.1007266,
       "notificado": "{\"effects\": null, \"kind\": \"store_discount\", \"loot\": null, \"message\": \"🏷️ Desconto na Loja! 20% de desconto na loja\", \"name\": \"Desconto na Loja\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 0.2}"
     }
   },
