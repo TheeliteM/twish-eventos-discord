@@ -1,6 +1,6 @@
 {
-  "em": 1798866312.3815737,
-  "ultima_coleta": 1798866312.3815737,
+  "em": 1798866370.1420243,
+  "ultima_coleta": 1798866370.1420243,
   "eventos": {
     "event:catch_pot:Rede Coletiva": {
       "key": "event:catch_pot:Rede Coletiva",
@@ -15,10 +15,10 @@
       "recomendacao": "Pesque com $pescar enquanto durar; não há custo de item.",
       "dados_suficientes": true,
       "faltando": [],
-      "segundos": 322.0,
-      "ends_at": 1798866634.3815737,
+      "segundos": 264.0,
+      "ends_at": 1798866634.1420243,
       "fingerprint": "{\"effects\": null, \"kind\": \"catch_pot\", \"loot\": null, \"message\": \"🕸️ Rede Coletiva! Cada peixe pescado põe 100% do que vale na rede do barco, e no fim ela é dividida por igual entre quem pescou, com 2 Iscas Turbinadas para cada um (todo mundo já foi resetado)\", \"name\": \"Rede Coletiva\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 1.0}",
-      "visto_em": 1798866312.3815737,
+      "visto_em": 1798866370.1420243,
       "notificado": "{\"effects\": null, \"kind\": \"catch_pot\", \"loot\": null, \"message\": \"🕸️ Rede Coletiva! Cada peixe pescado põe 100% do que vale na rede do barco, e no fim ela é dividida por igual entre quem pescou, com 2 Iscas Turbinadas para cada um (todo mundo já foi resetado)\", \"name\": \"Rede Coletiva\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 1.0}"
     }
   },
