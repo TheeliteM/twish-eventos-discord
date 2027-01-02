@@ -1,6 +1,6 @@
 {
-  "em": 1798884368.775454,
-  "ultima_coleta": 1798884368.775454,
+  "em": 1798884428.7471445,
+  "ultima_coleta": 1798884428.7471445,
   "eventos": {
     "event:tier_catch_boost:Sorte Rara": {
       "key": "event:tier_catch_boost:Sorte Rara",
@@ -15,10 +15,10 @@
       "recomendacao": "Vale usar turbo/isca agora: o alvo real é Secreto.",
       "dados_suficientes": true,
       "faltando": [],
-      "segundos": 321.0,
-      "ends_at": 1798884689.775454,
+      "segundos": 261.0,
+      "ends_at": 1798884689.7471445,
       "fingerprint": "{\"effects\": null, \"kind\": \"tier_catch_boost\", \"loot\": null, \"message\": \"🍀 Sorte Rara! Chance de pescar peixe Secreto triplicada (todo mundo já foi resetado)\", \"name\": \"Sorte Rara\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [\"secret\"], \"value\": 3.0}",
-      "visto_em": 1798884368.775454,
+      "visto_em": 1798884428.7471445,
       "notificado": "{\"effects\": null, \"kind\": \"tier_catch_boost\", \"loot\": null, \"message\": \"🍀 Sorte Rara! Chance de pescar peixe Secreto triplicada (todo mundo já foi resetado)\", \"name\": \"Sorte Rara\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [\"secret\"], \"value\": 3.0}"
     }
   },
