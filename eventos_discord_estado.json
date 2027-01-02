@@ -1,6 +1,6 @@
 {
-  "em": 1798895231.0257483,
-  "ultima_coleta": 1798895231.0257483,
+  "em": 1798895312.230758,
+  "ultima_coleta": 1798895312.230758,
   "eventos": {
     "event:catch_drop:Garrafa ao Mar": {
       "key": "event:catch_drop:Garrafa ao Mar",
@@ -15,10 +15,10 @@
       "recomendacao": "Faça a primeira lançada com $pescar; o bônus não acumula.",
       "dados_suficientes": true,
       "faltando": [],
-      "segundos": 312.0,
-      "ends_at": 1798895543.0257483,
+      "segundos": 231.0,
+      "ends_at": 1798895543.230758,
       "fingerprint": "{\"effects\": null, \"kind\": \"catch_drop\", \"loot\": null, \"message\": \"🍾 Garrafa ao Mar! A primeira lançada de cada pescador pode trazer uma garrafa com um presente dentro (todo mundo já foi resetado)\", \"name\": \"Garrafa ao Mar\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 0.35}",
-      "visto_em": 1798895231.0257483,
+      "visto_em": 1798895312.230758,
       "notificado": "{\"effects\": null, \"kind\": \"catch_drop\", \"loot\": null, \"message\": \"🍾 Garrafa ao Mar! A primeira lançada de cada pescador pode trazer uma garrafa com um presente dentro (todo mundo já foi resetado)\", \"name\": \"Garrafa ao Mar\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 0.35}"
     }
   },
