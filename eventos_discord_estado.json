@@ -1,15 +1,43 @@
 {
-  "em": 1798859290.7853668,
-  "ultima_coleta": 1798859290.7853668,
-  "eventos": {},
+  "em": 1798859351.6680384,
+  "ultima_coleta": 1798859351.6680384,
+  "eventos": {
+    "event:store_discount:Desconto na Loja": {
+      "key": "event:store_discount:Desconto na Loja",
+      "nome": "Desconto na Loja",
+      "kind": "store_discount",
+      "emoji": "🏷️",
+      "beneficio": "Desconto de 20% nos itens da loja.",
+      "relevancia": "alta",
+      "relevancia_label": "Alta",
+      "prioridade": 3,
+      "motivo": "Desconto real de 20% informado pela API.",
+      "recomendacao": "Vale comprar equipamento agora. Confira o preço final antes de fechar.",
+      "dados_suficientes": true,
+      "faltando": [],
+      "segundos": 580.0,
+      "ends_at": 1798859931.6680384,
+      "fingerprint": "{\"effects\": null, \"kind\": \"store_discount\", \"loot\": null, \"message\": \"🏷️ Desconto na Loja! 20% de desconto na loja\", \"name\": \"Desconto na Loja\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 0.2}",
+      "visto_em": 1798859351.6680384,
+      "notificado": "{\"effects\": null, \"kind\": \"store_discount\", \"loot\": null, \"message\": \"🏷️ Desconto na Loja! 20% de desconto na loja\", \"name\": \"Desconto na Loja\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 0.2}"
+    }
+  },
   "fim_pendente": {},
-  "alertas_msgs": {},
+  "alertas_msgs": {
+    "event:store_discount:Desconto na Loja": "1588756020115808437"
+  },
   "ultimo_erro": "",
   "url_configurada": true,
   "painel_diario": {
     "data": "2027-01-02",
-    "message_id": null,
+    "message_id": "1588756020589494345",
     "grandes": {},
-    "hora": {}
+    "hora": {
+      "store_discount": {
+        "horarios": [
+          "00:09:11"
+        ]
+      }
+    }
   }
 }
