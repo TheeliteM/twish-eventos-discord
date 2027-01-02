@@ -1,6 +1,6 @@
 {
-  "em": 1798877413.5306027,
-  "ultima_coleta": 1798877413.5306027,
+  "em": 1798877468.7007754,
+  "ultima_coleta": 1798877468.7007754,
   "eventos": {
     "event:catch_contest:Peso Pesado": {
       "key": "event:catch_contest:Peso Pesado",
@@ -15,10 +15,10 @@
       "recomendacao": "Pesque com $pescar; o evento não pede compra.",
       "dados_suficientes": true,
       "faltando": [],
-      "segundos": 202.0,
-      "ends_at": 1798877615.5306027,
+      "segundos": 146.0,
+      "ends_at": 1798877614.7007754,
       "fingerprint": "{\"effects\": null, \"kind\": \"catch_contest\", \"loot\": null, \"message\": \"⚖️ Peso Pesado! A balança do porto está aberta: vence o peixe mais perto do peso máximo da espécie, que sobe um nível de ascensão, e leva uma Incubadora (todo mundo já foi resetado)\", \"name\": \"Peso Pesado\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 1.0}",
-      "visto_em": 1798877413.5306027,
+      "visto_em": 1798877468.7007754,
       "notificado": "{\"effects\": null, \"kind\": \"catch_contest\", \"loot\": null, \"message\": \"⚖️ Peso Pesado! A balança do porto está aberta: vence o peixe mais perto do peso máximo da espécie, que sobe um nível de ascensão, e leva uma Incubadora (todo mundo já foi resetado)\", \"name\": \"Peso Pesado\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 1.0}"
     }
   },
