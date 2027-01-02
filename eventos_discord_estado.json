@@ -1,33 +1,9 @@
 {
-  "em": 1798860672.5573268,
-  "ultima_coleta": 1798860672.5573268,
-  "eventos": {
-    "grande:grande:Invasão Pirata": {
-      "key": "grande:grande:Invasão Pirata",
-      "nome": "Invasão Pirata",
-      "kind": "grande",
-      "emoji": "🏴‍☠️",
-      "beneficio": "🏴‍☠️ Invasão Pirata! Pesque Mítico pra afugentar os piratas - se ninguém conseguir, eles levam as próximas capturas do barco!",
-      "relevancia": "desconhecida",
-      "relevancia_label": "Desconhecida",
-      "prioridade": 0,
-      "motivo": "Tipo de evento não reconhecido pela API (sem kind).",
-      "recomendacao": "Não dá para recomendar ação: acompanhe o evento no site.",
-      "dados_suficientes": false,
-      "faltando": [
-        "tipo/efeito do evento"
-      ],
-      "segundos": 853.0,
-      "ends_at": 1798861525.5573268,
-      "fingerprint": "{\"effects\": null, \"kind\": null, \"loot\": null, \"message\": \"🏴‍☠️ Invasão Pirata! Pesque Mítico pra afugentar os piratas - se ninguém conseguir, eles levam as próximas capturas do barco!\", \"name\": \"Invasão Pirata\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": \"Mítico\", \"tiers\": [], \"value\": null}",
-      "visto_em": 1798860672.5573268,
-      "notificado": "{\"effects\": null, \"kind\": null, \"loot\": null, \"message\": \"🏴‍☠️ Invasão Pirata! Pesque Mítico pra afugentar os piratas - se ninguém conseguir, eles levam as próximas capturas do barco!\", \"name\": \"Invasão Pirata\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": \"Mítico\", \"tiers\": [], \"value\": null}"
-    }
-  },
+  "em": 1798862430.8753073,
+  "ultima_coleta": 1798862430.8753073,
+  "eventos": {},
   "fim_pendente": {},
-  "alertas_msgs": {
-    "grande:grande:Invasão Pirata": "1588761563261706441"
-  },
+  "alertas_msgs": {},
   "ultimo_erro": "",
   "url_configurada": true,
   "painel_diario": {
