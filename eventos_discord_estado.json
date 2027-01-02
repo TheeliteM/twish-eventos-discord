@@ -1,9 +1,33 @@
 {
-  "em": 1798849817.000563,
-  "ultima_coleta": 1798849817.000563,
-  "eventos": {},
+  "em": 1798849871.1087558,
+  "ultima_coleta": 1798849871.1087558,
+  "eventos": {
+    "grande:grande:Caldeirada": {
+      "key": "grande:grande:Caldeirada",
+      "nome": "Caldeirada",
+      "kind": "grande",
+      "emoji": "🍲",
+      "beneficio": "🍲 CALDEIRADA! O cozinheiro quer: comum de água doce ×6, incomum ×3. Use $cozinhar <peixe> pra pôr um peixe da mochila na panela. Todo mundo foi resetado - $pescar!",
+      "relevancia": "desconhecida",
+      "relevancia_label": "Desconhecida",
+      "prioridade": 0,
+      "motivo": "Tipo de evento não reconhecido pela API (sem kind).",
+      "recomendacao": "Não dá para recomendar ação: acompanhe o evento no site.",
+      "dados_suficientes": false,
+      "faltando": [
+        "tipo/efeito do evento"
+      ],
+      "segundos": 854.0,
+      "ends_at": 1798850725.1087558,
+      "fingerprint": "{\"effects\": null, \"kind\": null, \"loot\": null, \"message\": \"🍲 CALDEIRADA! O cozinheiro quer: comum de água doce ×6, incomum ×3. Use $cozinhar <peixe> pra pôr um peixe da mochila na panela. Todo mundo foi resetado - $pescar!\", \"name\": \"Caldeirada\", \"phase\": \"open\", \"ransom\": null, \"species\": [], \"target_tier_label\": \"\", \"tiers\": [], \"value\": null}",
+      "visto_em": 1798849871.1087558,
+      "notificado": "{\"effects\": null, \"kind\": null, \"loot\": null, \"message\": \"🍲 CALDEIRADA! O cozinheiro quer: comum de água doce ×6, incomum ×3. Use $cozinhar <peixe> pra pôr um peixe da mochila na panela. Todo mundo foi resetado - $pescar!\", \"name\": \"Caldeirada\", \"phase\": \"open\", \"ransom\": null, \"species\": [], \"target_tier_label\": \"\", \"tiers\": [], \"value\": null}"
+    }
+  },
   "fim_pendente": {},
-  "alertas_msgs": {},
+  "alertas_msgs": {
+    "grande:grande:Caldeirada": "1588716258436845731"
+  },
   "ultimo_erro": "",
   "url_configurada": true,
   "painel_diario": {
@@ -24,6 +48,11 @@
       "kraken": {
         "horarios": [
           "18:30:36"
+        ]
+      },
+      "caldeirada": {
+        "horarios": [
+          "21:31:11"
         ]
       }
     },
