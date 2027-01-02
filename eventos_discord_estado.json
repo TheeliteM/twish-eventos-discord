@@ -1,9 +1,31 @@
 {
-  "em": 1798862769.6854372,
-  "ultima_coleta": 1798862769.6854372,
-  "eventos": {},
+  "em": 1798862829.9579983,
+  "ultima_coleta": 1798862829.9579983,
+  "eventos": {
+    "event:catch_contest:Concurso do Menor Peixe": {
+      "key": "event:catch_contest:Concurso do Menor Peixe",
+      "nome": "Concurso do Menor Peixe",
+      "kind": "catch_contest",
+      "emoji": "🐟",
+      "beneficio": "🐟 Concurso do Menor Peixe! Vence o peixe mais perto do peso mínimo da espécie, e leva 5 Iscas Turbinadas (todo mundo já foi resetado)",
+      "relevancia": "media",
+      "relevancia_label": "Média",
+      "prioridade": 2,
+      "motivo": "Disputa ativa; vale o primeiro peixe de cada jogador.",
+      "recomendacao": "Pesque com $pescar; o evento não pede compra.",
+      "dados_suficientes": true,
+      "faltando": [],
+      "segundos": 561.0,
+      "ends_at": 1798863390.9579983,
+      "fingerprint": "{\"effects\": null, \"kind\": \"catch_contest\", \"loot\": null, \"message\": \"🐟 Concurso do Menor Peixe! Vence o peixe mais perto do peso mínimo da espécie, e leva 5 Iscas Turbinadas (todo mundo já foi resetado)\", \"name\": \"Concurso do Menor Peixe\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": -1.0}",
+      "visto_em": 1798862829.9579983,
+      "notificado": "{\"effects\": null, \"kind\": \"catch_contest\", \"loot\": null, \"message\": \"🐟 Concurso do Menor Peixe! Vence o peixe mais perto do peso mínimo da espécie, e leva 5 Iscas Turbinadas (todo mundo já foi resetado)\", \"name\": \"Concurso do Menor Peixe\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": -1.0}"
+    }
+  },
   "fim_pendente": {},
-  "alertas_msgs": {},
+  "alertas_msgs": {
+    "event:catch_contest:Concurso do Menor Peixe": "1588770611566743787"
+  },
   "ultimo_erro": "",
   "url_configurada": true,
   "painel_diario": {
@@ -20,6 +42,11 @@
       "store_discount": {
         "horarios": [
           "00:09:11"
+        ]
+      },
+      "catch_contest": {
+        "horarios": [
+          "01:07:09"
         ]
       }
     }
