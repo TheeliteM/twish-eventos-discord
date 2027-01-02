@@ -1,6 +1,6 @@
 {
-  "em": 1798862829.9579983,
-  "ultima_coleta": 1798862829.9579983,
+  "em": 1798862889.9058542,
+  "ultima_coleta": 1798862889.9058542,
   "eventos": {
     "event:catch_contest:Concurso do Menor Peixe": {
       "key": "event:catch_contest:Concurso do Menor Peixe",
@@ -15,10 +15,10 @@
       "recomendacao": "Pesque com $pescar; o evento não pede compra.",
       "dados_suficientes": true,
       "faltando": [],
-      "segundos": 561.0,
-      "ends_at": 1798863390.9579983,
+      "segundos": 501.0,
+      "ends_at": 1798863390.9058542,
       "fingerprint": "{\"effects\": null, \"kind\": \"catch_contest\", \"loot\": null, \"message\": \"🐟 Concurso do Menor Peixe! Vence o peixe mais perto do peso mínimo da espécie, e leva 5 Iscas Turbinadas (todo mundo já foi resetado)\", \"name\": \"Concurso do Menor Peixe\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": -1.0}",
-      "visto_em": 1798862829.9579983,
+      "visto_em": 1798862889.9058542,
       "notificado": "{\"effects\": null, \"kind\": \"catch_contest\", \"loot\": null, \"message\": \"🐟 Concurso do Menor Peixe! Vence o peixe mais perto do peso mínimo da espécie, e leva 5 Iscas Turbinadas (todo mundo já foi resetado)\", \"name\": \"Concurso do Menor Peixe\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": -1.0}"
     }
   },
