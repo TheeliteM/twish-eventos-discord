@@ -1,6 +1,6 @@
 {
-  "em": 1798848549.42392,
-  "ultima_coleta": 1798848549.42392,
+  "em": 1798848615.5464966,
+  "ultima_coleta": 1798848615.5464966,
   "eventos": {
     "event:double_twishcoins:Coins em Dobro": {
       "key": "event:double_twishcoins:Coins em Dobro",
@@ -15,10 +15,10 @@
       "recomendacao": "Não muda a pesca; só considere se for apoiar o canal.",
       "dados_suficientes": true,
       "faltando": [],
-      "segundos": 426.0,
-      "ends_at": 1798848975.42392,
+      "segundos": 360.0,
+      "ends_at": 1798848975.5464966,
       "fingerprint": "{\"effects\": null, \"kind\": \"double_twishcoins\", \"loot\": null, \"message\": \"💰 Coins em Dobro! Twishcoins em dobro por bits e subs\", \"name\": \"Coins em Dobro\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 2.0}",
-      "visto_em": 1798848549.42392,
+      "visto_em": 1798848615.5464966,
       "notificado": "{\"effects\": null, \"kind\": \"double_twishcoins\", \"loot\": null, \"message\": \"💰 Coins em Dobro! Twishcoins em dobro por bits e subs\", \"name\": \"Coins em Dobro\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 2.0}"
     }
   },
