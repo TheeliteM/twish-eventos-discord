@@ -1,9 +1,33 @@
 {
-  "em": 1798893016.8783245,
-  "ultima_coleta": 1798893016.8783245,
-  "eventos": {},
+  "em": 1798893068.5456133,
+  "ultima_coleta": 1798893068.5456133,
+  "eventos": {
+    "grande:grande:Caldeirada": {
+      "key": "grande:grande:Caldeirada",
+      "nome": "Caldeirada",
+      "kind": "grande",
+      "emoji": "🍲",
+      "beneficio": "🍲 CALDEIRADA! O cozinheiro quer: comum de água doce ×8, incomum ×4, marisco ×2, raro ×1. Use $cozinhar <peixe> pra pôr um peixe da mochila na panela. Todo mundo foi resetado - $pescar!",
+      "relevancia": "desconhecida",
+      "relevancia_label": "Desconhecida",
+      "prioridade": 0,
+      "motivo": "Tipo de evento não reconhecido pela API (sem kind).",
+      "recomendacao": "Não dá para recomendar ação: acompanhe o evento no site.",
+      "dados_suficientes": false,
+      "faltando": [
+        "tipo/efeito do evento"
+      ],
+      "segundos": 857.0,
+      "ends_at": 1798893925.5456133,
+      "fingerprint": "{\"effects\": null, \"kind\": null, \"loot\": null, \"message\": \"🍲 CALDEIRADA! O cozinheiro quer: comum de água doce ×8, incomum ×4, marisco ×2, raro ×1. Use $cozinhar <peixe> pra pôr um peixe da mochila na panela. Todo mundo foi resetado - $pescar!\", \"name\": \"Caldeirada\", \"phase\": \"open\", \"ransom\": null, \"species\": [], \"target_tier_label\": \"\", \"tiers\": [], \"value\": null}",
+      "visto_em": 1798893068.5456133,
+      "notificado": "{\"effects\": null, \"kind\": null, \"loot\": null, \"message\": \"🍲 CALDEIRADA! O cozinheiro quer: comum de água doce ×8, incomum ×4, marisco ×2, raro ×1. Use $cozinhar <peixe> pra pôr um peixe da mochila na panela. Todo mundo foi resetado - $pescar!\", \"name\": \"Caldeirada\", \"phase\": \"open\", \"ransom\": null, \"species\": [], \"target_tier_label\": \"\", \"tiers\": [], \"value\": null}"
+    }
+  },
   "fim_pendente": {},
-  "alertas_msgs": {},
+  "alertas_msgs": {
+    "grande:grande:Caldeirada": "1588897439211978854"
+  },
   "ultimo_erro": "",
   "url_configurada": true,
   "painel_diario": {
@@ -23,6 +47,11 @@
       "kraken": {
         "horarios": [
           "06:31:08"
+        ]
+      },
+      "caldeirada": {
+        "horarios": [
+          "09:31:08"
         ]
       }
     },
