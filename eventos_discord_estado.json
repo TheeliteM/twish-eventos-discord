@@ -1,6 +1,6 @@
 {
-  "em": 1798891512.436421,
-  "ultima_coleta": 1798891512.436421,
+  "em": 1798891568.8619127,
+  "ultima_coleta": 1798891568.8619127,
   "eventos": {
     "event:species_boost:Cardume Passageiro": {
       "key": "event:species_boost:Cardume Passageiro",
@@ -15,10 +15,10 @@
       "recomendacao": "Pesque com $pescar enquanto durar; priorize as espécies listadas.",
       "dados_suficientes": true,
       "faltando": [],
-      "segundos": 549.0,
-      "ends_at": 1798892061.436421,
+      "segundos": 492.0,
+      "ends_at": 1798892060.8619127,
       "fingerprint": "{\"effects\": null, \"kind\": \"species_boost\", \"loot\": null, \"message\": \"🐠 Cardume Passageiro! Um cardume de robalo (Raro) passou pelo barco: ele morde 20x mais e paga o dobro do bônus de destaque (todo mundo já foi resetado)\", \"name\": \"Cardume Passageiro\", \"phase\": null, \"ransom\": null, \"species\": [\"robalo\"], \"target_tier_label\": null, \"tiers\": [\"rare\"], \"value\": 20}",
-      "visto_em": 1798891512.436421,
+      "visto_em": 1798891568.8619127,
       "notificado": "{\"effects\": null, \"kind\": \"species_boost\", \"loot\": null, \"message\": \"🐠 Cardume Passageiro! Um cardume de robalo (Raro) passou pelo barco: ele morde 20x mais e paga o dobro do bônus de destaque (todo mundo já foi resetado)\", \"name\": \"Cardume Passageiro\", \"phase\": null, \"ransom\": null, \"species\": [\"robalo\"], \"target_tier_label\": null, \"tiers\": [\"rare\"], \"value\": 20}"
     }
   },
