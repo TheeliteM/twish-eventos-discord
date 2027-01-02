@@ -1,9 +1,31 @@
 {
-  "em": 1798851618.672011,
-  "ultima_coleta": 1798851618.672011,
-  "eventos": {},
+  "em": 1798851668.9757075,
+  "ultima_coleta": 1798851668.9757075,
+  "eventos": {
+    "event:species_buyer:Comprador do Porto": {
+      "key": "event:species_buyer:Comprador do Porto",
+      "nome": "Comprador do Porto",
+      "kind": "species_buyer",
+      "emoji": "⚓",
+      "beneficio": "⚓ Comprador do Porto! Ele quer bagre, aracu, aruana_asiatica, cascudo, linguado e paga 2,5x por até 2 de cada que você mesmo pescou. Use $vender",
+      "relevancia": "media",
+      "relevancia_label": "Média",
+      "prioridade": 2,
+      "motivo": "Espécies com preço maior na venda: bagre, aracu, aruana_asiatica, cascudo, linguado.",
+      "recomendacao": "Venda essas espécies pelo site; bônus de venda automática não conta para este evento.",
+      "dados_suficientes": true,
+      "faltando": [],
+      "segundos": 557.0,
+      "ends_at": 1798852225.9757075,
+      "fingerprint": "{\"effects\": null, \"kind\": \"species_buyer\", \"loot\": null, \"message\": \"⚓ Comprador do Porto! Ele quer bagre, aracu, aruana_asiatica, cascudo, linguado e paga 2,5x por até 2 de cada que você mesmo pescou. Use $vender\", \"name\": \"Comprador do Porto\", \"phase\": null, \"ransom\": null, \"species\": [\"bagre\", \"aracu\", \"aruana_asiatica\", \"cascudo\", \"linguado\"], \"target_tier_label\": null, \"tiers\": [], \"value\": 2.5}",
+      "visto_em": 1798851668.9757075,
+      "notificado": "{\"effects\": null, \"kind\": \"species_buyer\", \"loot\": null, \"message\": \"⚓ Comprador do Porto! Ele quer bagre, aracu, aruana_asiatica, cascudo, linguado e paga 2,5x por até 2 de cada que você mesmo pescou. Use $vender\", \"name\": \"Comprador do Porto\", \"phase\": null, \"ransom\": null, \"species\": [\"bagre\", \"aracu\", \"aruana_asiatica\", \"cascudo\", \"linguado\"], \"target_tier_label\": null, \"tiers\": [], \"value\": 2.5}"
+    }
+  },
   "fim_pendente": {},
-  "alertas_msgs": {},
+  "alertas_msgs": {
+    "event:species_buyer:Comprador do Porto": "1588723797694091379"
+  },
   "ultimo_erro": "",
   "url_configurada": true,
   "painel_diario": {
@@ -74,7 +96,8 @@
       },
       "species_buyer": {
         "horarios": [
-          "13:03:14"
+          "13:03:14",
+          "22:01:08"
         ]
       },
       "double_twishcoins": {
