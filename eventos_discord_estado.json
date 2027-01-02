@@ -1,6 +1,6 @@
 {
-  "em": 1798880948.8441517,
-  "ultima_coleta": 1798880948.8441517,
+  "em": 1798881013.337425,
+  "ultima_coleta": 1798881013.337425,
   "eventos": {
     "event:double_xp:XP em Dobro": {
       "key": "event:double_xp:XP em Dobro",
@@ -15,10 +15,10 @@
       "recomendacao": "Priorize pescar agora: é a melhor janela para evoluir de nível.",
       "dados_suficientes": true,
       "faltando": [],
-      "segundos": 531.0,
-      "ends_at": 1798881479.8441517,
+      "segundos": 467.0,
+      "ends_at": 1798881480.337425,
       "fingerprint": "{\"effects\": null, \"kind\": \"double_xp\", \"loot\": null, \"message\": \"✨ XP em Dobro! Pontos e xp em dobro em toda pescaria (todo mundo já foi resetado)\", \"name\": \"XP em Dobro\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 2.0}",
-      "visto_em": 1798880948.8441517,
+      "visto_em": 1798881013.337425,
       "notificado": "{\"effects\": null, \"kind\": \"double_xp\", \"loot\": null, \"message\": \"✨ XP em Dobro! Pontos e xp em dobro em toda pescaria (todo mundo já foi resetado)\", \"name\": \"XP em Dobro\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 2.0}"
     }
   },
