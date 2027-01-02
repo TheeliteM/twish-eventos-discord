@@ -1,100 +1,15 @@
 {
-  "em": 1798857068.3737767,
-  "ultima_coleta": 1798857068.3737767,
+  "em": 1798858820.3789184,
+  "ultima_coleta": 1798858820.3789184,
   "eventos": {},
   "fim_pendente": {},
   "alertas_msgs": {},
   "ultimo_erro": "",
   "url_configurada": true,
   "painel_diario": {
-    "data": "2027-01-01",
-    "message_id": "1588483963989659710",
-    "grandes": {
-      "tempestade": {
-        "horarios": [
-          "06:31:28",
-          "12:31:09"
-        ]
-      },
-      "barco_misterioso": {
-        "horarios": [
-          "15:30:32"
-        ]
-      },
-      "kraken": {
-        "horarios": [
-          "18:30:36"
-        ]
-      },
-      "caldeirada": {
-        "horarios": [
-          "21:31:11"
-        ]
-      }
-    },
-    "hora": {
-      "double_xp": {
-        "horarios": [
-          "06:08:08",
-          "19:06:09"
-        ]
-      },
-      "sell_multiplier": {
-        "horarios": [
-          "07:08:12",
-          "18:01:29"
-        ]
-      },
-      "catch_drop": {
-        "horarios": [
-          "08:08:10"
-        ]
-      },
-      "tier_catch_boost": {
-        "horarios": [
-          "09:06:08",
-          "23:02:12"
-        ]
-      },
-      "species_boost": {
-        "horarios": [
-          "10:10:35",
-          "20:07:09"
-        ]
-      },
-      "cooldown_multiplier": {
-        "horarios": [
-          "11:08:08"
-        ]
-      },
-      "catch_contest": {
-        "horarios": [
-          "12:09:24",
-          "17:06:09"
-        ]
-      },
-      "species_buyer": {
-        "horarios": [
-          "13:03:14",
-          "22:01:08"
-        ]
-      },
-      "double_twishcoins": {
-        "horarios": [
-          "14:05:27",
-          "21:07:19"
-        ]
-      },
-      "store_discount": {
-        "horarios": [
-          "15:10:13"
-        ]
-      },
-      "catch_pot": {
-        "horarios": [
-          "16:09:14"
-        ]
-      }
-    }
+    "data": "2027-01-02",
+    "message_id": null,
+    "grandes": {},
+    "hora": {}
   }
 }
