@@ -1,9 +1,31 @@
 {
-  "em": 1798880830.3398407,
-  "ultima_coleta": 1798880830.3398407,
-  "eventos": {},
+  "em": 1798880906.512658,
+  "ultima_coleta": 1798880906.512658,
+  "eventos": {
+    "event:double_xp:XP em Dobro": {
+      "key": "event:double_xp:XP em Dobro",
+      "nome": "XP em Dobro",
+      "kind": "double_xp",
+      "emoji": "✨",
+      "beneficio": "Toda pescaria com peixe de verdade rende o dobro de pontos e XP.",
+      "relevancia": "alta",
+      "relevancia_label": "Alta",
+      "prioridade": 3,
+      "motivo": "Evento de XP em dobro informado pela API.",
+      "recomendacao": "Priorize pescar agora: é a melhor janela para evoluir de nível.",
+      "dados_suficientes": true,
+      "faltando": [],
+      "segundos": 574.0,
+      "ends_at": 1798881480.512658,
+      "fingerprint": "{\"effects\": null, \"kind\": \"double_xp\", \"loot\": null, \"message\": \"✨ XP em Dobro! Pontos e xp em dobro em toda pescaria (todo mundo já foi resetado)\", \"name\": \"XP em Dobro\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 2.0}",
+      "visto_em": 1798880906.512658,
+      "notificado": "{\"effects\": null, \"kind\": \"double_xp\", \"loot\": null, \"message\": \"✨ XP em Dobro! Pontos e xp em dobro em toda pescaria (todo mundo já foi resetado)\", \"name\": \"XP em Dobro\", \"phase\": null, \"ransom\": null, \"species\": [], \"target_tier_label\": null, \"tiers\": [], \"value\": 2.0}"
+    }
+  },
   "fim_pendente": {},
-  "alertas_msgs": {},
+  "alertas_msgs": {
+    "event:double_xp:XP em Dobro": "1588846428862685376"
+  },
   "ultimo_erro": "",
   "url_configurada": true,
   "painel_diario": {
@@ -46,6 +68,11 @@
       "catch_drop": {
         "horarios": [
           "04:10:13"
+        ]
+      },
+      "double_xp": {
+        "horarios": [
+          "06:08:26"
         ]
       }
     }
