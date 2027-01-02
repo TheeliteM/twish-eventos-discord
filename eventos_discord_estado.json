@@ -1,9 +1,33 @@
 {
-  "em": 1798882219.998985,
-  "ultima_coleta": 1798882219.998985,
-  "eventos": {},
+  "em": 1798882268.9885182,
+  "ultima_coleta": 1798882268.9885182,
+  "eventos": {
+    "grande:grande:O Kraken": {
+      "key": "grande:grande:O Kraken",
+      "nome": "O Kraken",
+      "kind": "grande",
+      "emoji": "🦑",
+      "beneficio": "🦑 O KRAKEN emergiu! Vida: 400. Cada peixe tira os pontos dele, e acima de 90% do peso máximo é crítico (x2). Todo mundo foi resetado - $pescar!",
+      "relevancia": "desconhecida",
+      "relevancia_label": "Desconhecida",
+      "prioridade": 0,
+      "motivo": "Tipo de evento não reconhecido pela API (sem kind).",
+      "recomendacao": "Não dá para recomendar ação: acompanhe o evento no site.",
+      "dados_suficientes": false,
+      "faltando": [
+        "tipo/efeito do evento"
+      ],
+      "segundos": 857.0,
+      "ends_at": 1798883125.9885182,
+      "fingerprint": "{\"effects\": null, \"kind\": null, \"loot\": null, \"message\": \"🦑 O KRAKEN emergiu! Vida: 400. Cada peixe tira os pontos dele, e acima de 90% do peso máximo é crítico (x2). Todo mundo foi resetado - $pescar!\", \"name\": \"O Kraken\", \"phase\": \"open\", \"ransom\": null, \"species\": [], \"target_tier_label\": \"\", \"tiers\": [], \"value\": null}",
+      "visto_em": 1798882268.9885182,
+      "notificado": "{\"effects\": null, \"kind\": null, \"loot\": null, \"message\": \"🦑 O KRAKEN emergiu! Vida: 400. Cada peixe tira os pontos dele, e acima de 90% do peso máximo é crítico (x2). Todo mundo foi resetado - $pescar!\", \"name\": \"O Kraken\", \"phase\": \"open\", \"ransom\": null, \"species\": [], \"target_tier_label\": \"\", \"tiers\": [], \"value\": null}"
+    }
+  },
   "fim_pendente": {},
-  "alertas_msgs": {},
+  "alertas_msgs": {
+    "grande:grande:O Kraken": "1588852142683197441"
+  },
   "ultimo_erro": "",
   "url_configurada": true,
   "painel_diario": {
@@ -18,6 +42,11 @@
       "julgamento_njord": {
         "horarios": [
           "03:30:34"
+        ]
+      },
+      "kraken": {
+        "horarios": [
+          "06:31:08"
         ]
       }
     },
