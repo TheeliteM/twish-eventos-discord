@@ -1,13 +1,13 @@
 {
-  "em": 1798871434.9175644,
-  "ultima_coleta": 1798871434.9175644,
+  "em": 1798871469.976312,
+  "ultima_coleta": 1798871469.976312,
   "eventos": {
     "grande:grande:Julgamento dos Deuses: Njord": {
       "key": "grande:grande:Julgamento dos Deuses: Njord",
       "nome": "Julgamento dos Deuses: Njord",
       "kind": "grande",
       "emoji": "🔱",
-      "beneficio": "🔱 Julgamento dos Deuses: Njord! 3/40 peixes pescados - continue com $pescar",
+      "beneficio": "🔱 Julgamento dos Deuses: Njord! 8/40 peixes pescados - continue com $pescar",
       "relevancia": "desconhecida",
       "relevancia_label": "Desconhecida",
       "prioridade": 0,
@@ -17,11 +17,11 @@
       "faltando": [
         "tipo/efeito do evento"
       ],
-      "segundos": 889.0,
-      "ends_at": 1798872323.9175644,
-      "fingerprint": "{\"effects\": null, \"kind\": null, \"loot\": null, \"message\": \"🔱 Julgamento dos Deuses: Njord! 3/40 peixes pescados - continue com $pescar\", \"name\": \"Julgamento dos Deuses: Njord\", \"phase\": \"open\", \"ransom\": null, \"species\": [], \"target_tier_label\": \"\", \"tiers\": [], \"value\": null}",
-      "visto_em": 1798871434.9175644,
-      "notificado": "{\"effects\": null, \"kind\": null, \"loot\": null, \"message\": \"🔱 Julgamento dos Deuses: Njord! 3/40 peixes pescados - continue com $pescar\", \"name\": \"Julgamento dos Deuses: Njord\", \"phase\": \"open\", \"ransom\": null, \"species\": [], \"target_tier_label\": \"\", \"tiers\": [], \"value\": null}"
+      "segundos": 854.0,
+      "ends_at": 1798872323.976312,
+      "fingerprint": "{\"effects\": null, \"kind\": null, \"loot\": null, \"message\": \"🔱 Julgamento dos Deuses: Njord! 8/40 peixes pescados - continue com $pescar\", \"name\": \"Julgamento dos Deuses: Njord\", \"phase\": \"open\", \"ransom\": null, \"species\": [], \"target_tier_label\": \"\", \"tiers\": [], \"value\": null}",
+      "visto_em": 1798871469.976312,
+      "notificado": "{\"effects\": null, \"kind\": null, \"loot\": null, \"message\": \"🔱 Julgamento dos Deuses: Njord! 8/40 peixes pescados - continue com $pescar\", \"name\": \"Julgamento dos Deuses: Njord\", \"phase\": \"open\", \"ransom\": null, \"species\": [], \"target_tier_label\": \"\", \"tiers\": [], \"value\": null}"
     }
   },
   "fim_pendente": {},
